@@ -1,6 +1,6 @@
 # SLUS-21262, Radiata Stories (USA)
 
-Built by the Radiata kit (`radiata/Radiata-Kit2`), not by the generic setup: the game's overlays are ciphered on the
+Built by this kit, not by the generic setup: the game's overlays are ciphered on the
 disc and need `radiata_prepare`.
 
 - `radiata_profile.cpp`: guest memory layout, overlay resolver, scanout policy, renderer defaults.
@@ -12,6 +12,3 @@ disc and need `radiata_prepare`.
 - Cheats: `.pnach` files in `cheats/` beside the game, switched on in the pause menu's Cheats window
   (`ps2xRuntime/src/lib/ps2_cheats.cpp`). Functions whose code a cheat changes are interpreted while it is on.
 
-## Status
-
-- Built; mods and cheats not yet tested in game.

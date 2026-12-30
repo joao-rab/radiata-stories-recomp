@@ -1,0 +1,103 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Radiata Stories Recomp",
+  "repo": "joao-rab/radiata-stories-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your USA PlayStation 2 disc image (SLUS-21262, .iso)",
+      "formats": [{ "type": "file", "extensions": ["iso"] }]
+    }
+  ],
+  "start": {
+    "program": ["RadiataStories.exe", "RadiataStories-linux-x64.AppImage", "AppRun"]
+  },
+  "prepare": {
+    "program": ["RadiataStories.exe", "RadiataStories-linux-x64.AppImage", "AppRun"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Recompiling your copy of the game",
+    "done": ["{data}/prepared-version", "{data}/game/SLUS_212.62"],
+    "keeps_copy": false
+  },
+  "config": [
+    { "format": "toml", "file": [{ "path": "{data}/game/settings.toml" }] }
+  ],
+  "settings": [
+    {
+      "id": "aspect",
+      "label": "Picture shape",
+      "group": "Display",
+      "defaults": { "aspect": "\"wide\"" },
+      "choices": [
+        { "label": "4:3", "set": { "aspect": "\"tv\"" } },
+        { "label": "16:9", "set": { "aspect": "\"wide\"" } },
+        { "label": "21:9", "set": { "aspect": "\"ultrawide\"" } },
+        { "label": "32:9", "set": { "aspect": "\"superwide\"" } },
+        { "label": "Fill the window", "set": { "aspect": "\"fill\"" } }
+      ]
+    },
+    {
+      "id": "fullscreen",
+      "label": "Window mode",
+      "group": "Display",
+      "defaults": { "fullscreen": "false" },
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "false" } },
+        { "label": "Fullscreen", "set": { "fullscreen": "true" } }
+      ]
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "group": "Display",
+      "defaults": { "vsync": "\"fifo\"" },
+      "choices": [
+        { "label": "Off", "set": { "vsync": "\"off\"" } },
+        { "label": "On", "set": { "vsync": "\"fifo\"" } },
+        { "label": "No queue", "set": { "vsync": "\"mailbox\"" } }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Internal resolution",
+      "group": "Graphics",
+      "defaults": { "scale": "4" },
+      "choices": [
+        { "label": "1x (PS2)", "set": { "scale": "1" } },
+        { "label": "2x", "set": { "scale": "2" } },
+        { "label": "4x", "set": { "scale": "4" } }
+      ]
+    },
+    {
+      "id": "fsr",
+      "label": "FSR 1 upscaling",
+      "group": "Graphics",
+      "defaults": { "fsr": "false" },
+      "choices": [
+        { "label": "Off", "set": { "fsr": "false" } },
+        { "label": "On", "set": { "fsr": "true" } }
+      ]
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Audio",
+      "defaults": { "volume": "35" },
+      "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" }
+    }
+  ],
+  "saves": ["{data}/game/Mcd001.ps2", "{data}/game/Mcd002.ps2", "{data}/game/settings.toml"],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "logs": [{ "path": "{data}/game/logs" }],
+    "mods": [{ "path": "{data}/game/textures" }]
+  },
+  "actions": [{ "id": "mods", "label": "Open Textures Folder", "open": "mods" }],
+  "exit_codes": { "2": "Set up your USA copy from the game's page." },
+  "system": {
+    "windows": { "version": "10" },
+    "linux": { "glibc": "2.35" }
+  }
+}

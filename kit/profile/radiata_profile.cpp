@@ -30,7 +30,11 @@ namespace
         {
             for (const char *name : {"PS2X_VK_OPACITY_PROOF", "PS2X_VK_CHEAP_DISPLAY"})
                 if (!std::getenv(name))
+#ifdef _WIN32
                     _putenv_s(name, "1");
+#else
+                    setenv(name, "1", 1);
+#endif
         }
     } g_rendererDefaults;
 

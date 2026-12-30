@@ -1,0 +1,160 @@
+# Builds the Windows ZIP and the Linux AppImage and tarball. A version tag (v1.0) also stages a release draft.
+name: PC kits
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version, for example v1.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  EXE: RadiataStories
+  REQUESTED_VERSION: ${{ inputs.version }}
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    timeout-minutes: 90
+    steps:
+      - name: Tools and library headers
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential g++-12 ca-certificates curl file git ninja-build \
+            pkg-config python3 python3-pip unzip xz-utils libgl-dev libglu1-mesa-dev libx11-dev libxrandr-dev \
+            libxinerama-dev libxcursor-dev libxi-dev libxext-dev libxfixes-dev libxss-dev libxtst-dev libasound2-dev \
+            libpulse-dev libpipewire-0.3-dev libwayland-dev libxkbcommon-dev wayland-protocols libdecor-0-dev \
+            libudev-dev libdbus-1-dev libegl1-mesa-dev libdrm-dev libgbm-dev libdecor-0-0
+          pip3 install cmake==3.28.3
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          v="${REQUESTED_VERSION:-}"
+          [ -n "$v" ] || { [ "$GITHUB_REF_TYPE" = tag ] && v="$GITHUB_REF_NAME"; } || v="v0.0-preview.${GITHUB_SHA:0:7}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Runtime and kit
+        run: CC=gcc-12 CXX=g++-12 sh kit/build-runtime.sh linux "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
+      - name: Check that the kit links
+        run: sh kit/test-link.sh "$RUNNER_TEMP/out/kit" g++-12
+      - name: Program and packages
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          g++-12 -std=gnu++20 -O2 -s -static-libstdc++ -static-libgcc -DKIT_VERSION="\"${VERSION#v}\"" \
+            kit/linux/radiata_linux.cpp -o "$RUNNER_TEMP/$EXE"
+          python3 kit/test-program.py "$RUNNER_TEMP/$EXE"
+          sh kit/linux/package.sh "$RUNNER_TEMP/$EXE" "$RUNNER_TEMP/out" "$VERSION" dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.EXE }}-${{ steps.version.outputs.version }}-linux-x64
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Cross compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64 ninja-build zip
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Version
+        id: version
+        run: |
+          v="${REQUESTED_VERSION:-}"
+          [ -n "$v" ] || { [ "$GITHUB_REF_TYPE" = tag ] && v="$GITHUB_REF_NAME"; } || v="v0.0-preview.${GITHUB_SHA:0:7}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Runtime, kit and setup
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          number="$(echo "${VERSION#v}" | cut -d- -f1)"
+          KIT_VERSION="$number" sh kit/build-runtime.sh windows "$RUNNER_TEMP/work" "$RUNNER_TEMP/out"
+      - name: Package
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          package="$EXE-$VERSION-windows-x64"
+          mkdir -p "dist/$package"
+          cp -r "$RUNNER_TEMP/out/kit" "dist/$package/"
+          cp "$RUNNER_TEMP/out/Radiata-Setup.exe" "dist/$package/"
+          # the same program under the name RecompLauncher runs: it prepares with --prepare and plays without it
+          cp "$RUNNER_TEMP/out/Radiata-Setup.exe" "dist/$package/$EXE.exe"
+          cp README.md LICENSE recomplauncher.json "dist/$package/"
+          (cd dist && zip -qr "$package.zip" "$package" && rm -rf "$package")
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ env.EXE }}-${{ steps.version.outputs.version }}-windows-x64
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+
+  windows-test:
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ env.EXE }}-*-windows-x64
+          path: dist
+          merge-multiple: true
+      - name: Check the program and link the kit with the compiler the setup downloads
+        shell: bash
+        run: |
+          unzip -q dist/*.zip -d unpacked
+          game=$(echo unpacked/*)
+          python kit/test-program.py "$game/$EXE.exe"
+          url=$(sed -n 's/^#define MINGW_URL L"\(.*\)"/\1/p' kit/setup/setup.c | tr -d '\r')
+          sha=$(sed -n 's/^#define MINGW_SHA256 "\(.*\)"/\1/p' kit/setup/setup.c | tr -d '\r')
+          curl -fsSL --retry 3 -o mingw.zip "$url"
+          echo "$sha *mingw.zip" | sha256sum -c -
+          unzip -q mingw.zip -d mingw
+          export PATH="$PWD/mingw/mingw64/bin:$PATH"
+          sh kit/test-link.sh "$game/kit" g++
+
+  release:
+    if: github.ref_type == 'tag' || inputs.version != ''
+    needs: [linux, windows-test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ env.EXE }}-${{ env.TAG }}-*-x64
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ env.TAG }}
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          draft: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.tar.gz
