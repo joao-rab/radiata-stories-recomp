@@ -1,0 +1,9 @@
+[general]
+input = "radiata_full.elf"
+ghidra_output = "functions.csv"
+output = "output"
+single_file_output = false
+patch_syscalls = false
+patch_cop0 = true
+patch_cache = true
+stubs = ["sceSifInitRpc@0x001157a0", "sceSifBindRpc@0x00115f48", "sceSifCallRpc@0x00116128", "sceCdInit@0x00101158", "sceCdInitEeCB@0x00100500", "sceCdDiskReady@0x00101440", "sceCdDiskReady@0x00101658", "sceCdSync@0x00100e40", "sceCdSyncS@0x00100ee0", "sceCdRead@0x001018a8", "sceCdSearchFile@0x00100c30", "sceCdLayerSearchFile@0x00100930", "sceCdNcmdDiskReady@0x00100da8", "sceCdGetError@0x00101a88", "sceCdStatus@0x00101b20", "sceCdReadClock@0x00101e40", "sceCdMmode@0x00101d48", "ret1@0x00101bd8", "ret1@0x00101c90", "sceSifSyncIop@0x0011b8c0", "sceSifRebootIop@0x0011b910", "sceSifInitIopHeap@0x0011a490", "sceSifAllocIopHeap@0x0011a518", "sceSifFreeIopHeap@0x0011a608", "sceSifLoadFileReset@0x0011ab70", "sceSifLoadModuleBuffer@0x0011b178", "sceSifLoadModuleBuffer@0x0011b198", "sceSifLoadModule@0x0011b3e0", "sceSifLoadModule@0x0011b400", "sceMcInit@0x001216d8", "sceMcEnd@0x00121900", "sceMcChangeThreadPriority@0x00121958", "sceMcGetSlotMax@0x00121a28", "sceMcOpen@0x00121ae8", "sceMcMkdir@0x00121c10", "sceMcClose@0x00121c48", "sceMcSeek@0x00121d08", "sceMcRead@0x00121e98", "sceMcWrite@0x00121fb0", "sceMcSync@0x00122128", "sceMcGetInfo@0x00122248", "sceMcGetDir@0x00122438", "sceMcChdir@0x00122618", "sceMcFormat@0x00122758", "sceMcDelete@0x00122828", "sceMcFlush@0x00122948", "sceMcSetFileInfo@0x00122a08", "sceMcRename@0x00122bd8", "sceMcUnformat@0x00122d38", "sceMcGetEntSpace@0x00122e08", "sceCdCallback@0x00100328", "sceSifAddCmdHandler@0x00115328", "sceSifRemoveCmdHandler@0x001153a0", "scePad2Init@0x00122f18", "scePad2End@0x00122f58", "scePad2CreateSocket@0x00122fc0", "scePad2DeleteSocket@0x001230c8", "scePad2Read@0x00123120", "scePad2GetButtonProfile@0x001231f8", "scePad2GetState@0x001232c8"]

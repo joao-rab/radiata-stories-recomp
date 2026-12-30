@@ -1,0 +1,12 @@
+host = "sdl"
+renderer = "vulkan"
+aspect = "wide"
+vsync = "fifo"
+scale = 4
+texture_filter = 1
+speed = 100
+fast_speed = 200
+volume = 35
+memory_card_1 = "Mcd001.ps2"
+memory_card_2 = "Mcd002.ps2"
+shortcut_buttons = [32, 256, 0, 0, 0, 0, 0, 0, 0, 0, 0]

@@ -1,0 +1,9 @@
+[general]
+input = "ov.elf"
+ghidra_output = "functions.csv"
+output = "output"
+single_file_output = false
+patch_syscalls = false
+patch_cop0 = true
+patch_cache = true
+stubs = []

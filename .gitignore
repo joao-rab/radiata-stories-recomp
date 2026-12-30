@@ -1,0 +1,11 @@
+*.exe
+*.o
+*.a
+*.iso
+*.res
+*.ini
+lib.zip
+lib.tar.gz
+dist/
+build/
+__pycache__/
