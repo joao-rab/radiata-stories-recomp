@@ -12,7 +12,8 @@ SDL_VERSION=3.4.22
 SDL_SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
 
 if [ "$TARGET" = windows ]; then
-  CM="-DCMAKE_TOOLCHAIN_FILE=$KIT/mingw.cmake"
+  # the tools run on the player's PC, which has no MinGW DLLs
+  CM="-DCMAKE_TOOLCHAIN_FILE=$KIT/mingw.cmake -DCMAKE_EXE_LINKER_FLAGS=-static"
 else
   CM="-DCMAKE_C_COMPILER=${CC:-gcc} -DCMAKE_CXX_COMPILER=${CXX:-g++}"
 fi
