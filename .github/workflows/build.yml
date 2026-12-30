@@ -94,8 +94,8 @@ jobs:
           package="$EXE-$VERSION-windows-x64"
           mkdir -p "dist/$package"
           cp -r "$RUNNER_TEMP/out/kit" "dist/$package/"
-          cp "$RUNNER_TEMP/out/Radiata-Setup.exe" "dist/$package/"
-          # the same program under the name RecompLauncher runs: it prepares with --prepare and plays without it
+          # the installer, under the name RecompLauncher runs (it prepares with --prepare); the game's own
+          # radiata.exe is built into the folder the player chooses
           cp "$RUNNER_TEMP/out/Radiata-Setup.exe" "dist/$package/$EXE.exe"
           cp README.md LICENSE recomplauncher.json "dist/$package/"
           (cd dist && zip -qr "$package.zip" "$package" && rm -rf "$package")

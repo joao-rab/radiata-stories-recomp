@@ -16,7 +16,7 @@ code is recompiled to C++ on your computer and linked with the runtime of
 
 ## Installing
 
-**Windows 10/11 x64:** extract the whole ZIP and open `Radiata-Setup.exe`. Choose your ISO and an install folder. The
+**Windows 10/11 x64:** extract the whole ZIP and open `RadiataStories.exe` (the installer). Choose your ISO and an install folder. The
 compiler (MinGW-w64) is downloaded if needed. About 8 GB free and a Vulkan GPU are required. Keep the ISO where it is:
 the game reads it while you play.
 
