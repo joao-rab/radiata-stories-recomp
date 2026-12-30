@@ -122,14 +122,14 @@ jobs:
       - name: Check the program and link the kit with the compiler the setup downloads
         shell: bash
         run: |
-          unzip -q dist/*.zip -d unpacked
+          python -m zipfile -e dist/*.zip unpacked
           game=$(echo unpacked/*)
           python kit/test-program.py "$game/$EXE.exe"
           url=$(sed -n 's/^#define MINGW_URL L"\(.*\)"/\1/p' kit/setup/setup.c | tr -d '\r')
           sha=$(sed -n 's/^#define MINGW_SHA256 "\(.*\)"/\1/p' kit/setup/setup.c | tr -d '\r')
           curl -fsSL --retry 3 -o mingw.zip "$url"
           echo "$sha *mingw.zip" | sha256sum -c -
-          unzip -q mingw.zip -d mingw
+          python -m zipfile -e mingw.zip mingw
           export PATH="$PWD/mingw/mingw64/bin:$PATH"
           sh kit/test-link.sh "$game/kit" g++
 

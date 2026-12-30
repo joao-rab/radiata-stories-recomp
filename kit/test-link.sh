@@ -32,7 +32,7 @@ cat > "$W/runner/radiata_overlays.cpp" <<'CPP'
 #include <span>
 std::optional<PS2Runtime::RecompiledFunction> radiataResolveOverlay(std::span<const uint8_t>, uint32_t) { return std::nullopt; }
 CPP
-if [ -f "$K/lib.zip" ]; then (cd "$W/lib" && unzip -q "$K/lib.zip"); EXTRA="-Wa,-mbig-obj"; LINK="-static -s"
+if [ -f "$K/lib.zip" ]; then $(command -v python || command -v python3) -m zipfile -e "$K/lib.zip" "$W/lib"; EXTRA="-Wa,-mbig-obj"; LINK="-static -s"
 else tar -xzf "$K/lib.tar.gz" -C "$W/lib"; EXTRA=; LINK=-s; fi
 F="-O1 -w -std=gnu++20 -msse4.1 $EXTRA -DNDEBUG -DPLATFORM_DESKTOP -DGRAPHICS_API_OPENGL_33 -DPS2X_ENABLE_IOP_RPC_TRACE=1 -DPS2_RUNTIME_LOGS=1"
 I="$K/include"
