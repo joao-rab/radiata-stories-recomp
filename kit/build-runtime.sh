@@ -7,7 +7,7 @@ mkdir -p "$2" "$3"
 W=$(cd "$2" && pwd); OUT=$(cd "$3" && pwd); KIT=$(cd "$(dirname "$0")" && pwd)
 
 PLUS_REPO=https://github.com/joao-rab/PS2Recomp-plus.git
-PLUS_COMMIT=d0f5bb2c55eb7fd126c6847098bc4f45690fd11d
+PLUS_COMMIT=61057ded7f4976a499fa51143b7ffc3c2544f90d
 SDL_VERSION=3.4.22
 SDL_SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
 
