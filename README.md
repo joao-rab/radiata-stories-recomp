@@ -34,7 +34,6 @@ All of them come with the game and can be changed while you play. Press **Esc** 
 
 | Mod | Where | What it does |
 | --- | --- | --- |
-| **60 fps battles** | Always on | The original game holds its battles at 30 fps. Here they run at 60, at the right speed. |
 | **Frame rate** | Display | Monitor, 60, 90 or 120 fps. The game keeps its speed. **Monitor** follows your screen and gives the smoothest motion. |
 | **Widescreen** | Display → Picture shape | 4:3, 16:9, 21:9, 32:9 or Fill. The camera shows more to the sides instead of stretching the scene. |
 | **Fast travel in town** | Radiata Stories | On the town map, put the quill on a glowing mark and press Cross to go there. |
