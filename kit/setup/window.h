@@ -14,7 +14,7 @@ static void start(void) {
 		SetInformationJobObject(job, JobObjectExtendedLimitInformation, &li, sizeof li);
 	}
 	running = 1; cancel = 0; finished_ok = 0; failed = 0; stage = 0;
-	SetWindowTextW(h_log, L""); ShowWindow(h_open, SW_HIDE); enable_inputs(FALSE); refresh_status();
+	log_used = 1; SetWindowTextW(h_log, L""); ShowWindow(h_open, SW_HIDE); enable_inputs(FALSE); refresh_status();
 	HANDLE t = CreateThread(NULL, 0, worker, NULL, 0, NULL); if (t) CloseHandle(t);
 }
 static void open_dest(int play) {

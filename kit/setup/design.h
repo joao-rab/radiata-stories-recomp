@@ -52,6 +52,7 @@ static void refresh_status(void){
     }else SetWindowTextW(h_status,finished_ok?T->done:running?T->running:failed?T->failed:T->ready);
     InvalidateRect(hwnd,NULL,FALSE);
 }
+static int log_used;
 static void apply_texts(void){
     SetWindowTextW(hwnd,T->title);
     for(int i=0;i<NF;i++){
@@ -62,7 +63,7 @@ static void apply_texts(void){
     SetWindowTextW(h_open,T->open);
     SetWindowTextW(copyBtn,T->copy);
     SetWindowTextW(h_start,finished_ok?T->play:T->start);
-    if(!running && !failed && !finished_ok && !stage && GetWindowTextLengthW(h_log)<100)SetWindowTextW(h_log,T->idle);
+    if(!log_used)SetWindowTextW(h_log,T->idle);   /* the introduction, until an installation writes there */
     refresh_status();
 }
 static void box(HDC d,int x,int y,int w,int h,int radius,COLORREF fill,COLORREF edge){
