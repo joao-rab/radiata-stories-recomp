@@ -63,7 +63,7 @@
       "id": "scale",
       "label": "Internal resolution",
       "group": "Graphics",
-      "defaults": { "scale": "4" },
+      "defaults": { "scale": "1" },
       "choices": [
         { "label": "1x (PS2)", "set": { "scale": "1" } },
         { "label": "2x", "set": { "scale": "2" } },
@@ -88,7 +88,7 @@
       "slider": { "key": "volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" }
     }
   ],
-  "saves": ["{data}/game/Mcd001.ps2", "{data}/game/Mcd002.ps2", "{data}/game/settings.toml"],
+  "saves": ["{data}/game/memcards/Mcd001.ps2", "{data}/game/memcards/Mcd002.ps2", "{data}/game/settings.toml"],
   "folders": {
     "game": [{ "path": "{data}/game" }],
     "logs": [{ "path": "{data}/game/logs" }],
