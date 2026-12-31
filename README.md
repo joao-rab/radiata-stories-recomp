@@ -13,6 +13,7 @@ code is recompiled to C++ on your computer and linked with the runtime of
 - Widescreen up to 32:9, higher internal resolution, FSR 1, custom textures
 - 60 fps battles (up to 120 fps), fast travel in town, faster cutscenes (experimental)
 - Save states, fast forward, cheats, button remapping, optional screen effects
+- Optional thread for the VU1 (Menu > System), for more speed in heavy scenes
 
 ## Installing
 
@@ -33,15 +34,19 @@ The game goes to `~/.local/share/radiata-stories-recomp`. The Linux build has no
 
 **RecompLauncher:** add the extracted Windows ZIP or Linux folder and use Easy Setup.
 
+## Reporting a problem
+
+Attach `logs/log.txt` from the folder of the game; if you have opened the game again since, `logs/log-1.txt` is the session
+before. It lists your PC, the options in use, crashes and slow frames.
+
 ## Source layout
 
 | Path | What it is |
 | --- | --- |
-| `kit/ps2recomp-plus.patch` | runtime changes on top of PS2Recomp-plus at `240c2b4` |
 | `kit/setup/` | the Windows setup, the disc preparation tool and the kit build scripts |
 | `kit/linux/` | the Linux program that prepares and plays the game |
 | `kit/profile/` | the game's profile: hooks and mods |
-| `kit/build-runtime.sh` | builds SDL3, the patched runtime and the kit folder |
+| `kit/build-runtime.sh` | builds SDL3, PS2Recomp-plus (at the commit it names) and the kit folder |
 | `.github/workflows/` | builds the Windows ZIP, the AppImage and the tarball |
 | `kit/data/` | function lists (addresses and sizes) used by the recompiler |
 

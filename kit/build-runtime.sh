@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds SDL3 (static), PS2Recomp-plus with this kit's patch, and the kit folder.
+# Builds SDL3 (static), PS2Recomp-plus, and the kit folder.
 #   build-runtime.sh <windows|linux> <work dir> <output folder>
 set -eu
 TARGET=$1
@@ -7,7 +7,7 @@ mkdir -p "$2" "$3"
 W=$(cd "$2" && pwd); OUT=$(cd "$3" && pwd); KIT=$(cd "$(dirname "$0")" && pwd)
 
 PLUS_REPO=https://github.com/joao-rab/PS2Recomp-plus.git
-PLUS_COMMIT=240c2b4453cd94d99801f9a7d07bf799d17abb20   # the base of ps2recomp-plus.patch
+PLUS_COMMIT=d0f5bb2c55eb7fd126c6847098bc4f45690fd11d
 SDL_VERSION=3.4.22
 SDL_SHA256=60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
 
@@ -31,7 +31,6 @@ cp "$W/SDL3-$SDL_VERSION/LICENSE.txt" "$W/sdl/share/licenses/SDL3/LICENSE.txt"
 git clone -q "$PLUS_REPO" "$W/plus"
 git -C "$W/plus" checkout -q "$PLUS_COMMIT"
 git -C "$W/plus" submodule update --init --recursive
-git -C "$W/plus" apply --whitespace=nowarn "$KIT/ps2recomp-plus.patch"
 sh "$KIT/setup/add_translations.sh" "$W/plus" "$W/src"
 
 cmake -S "$W/src" -B "$W/build" -G Ninja $CM -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$W/sdl" \

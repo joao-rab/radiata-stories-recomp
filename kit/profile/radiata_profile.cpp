@@ -346,7 +346,8 @@ namespace
         // The mods' code lives where the PCSX2 cheat put it; the game is resumed there as in any other function.
         if (!runtime.setOverlayResolver([](std::span<const uint8_t> rdram, uint32_t address) -> std::optional<PS2Runtime::RecompiledFunction>
                                         { return radiataMods::inRange(address) ? std::optional<PS2Runtime::RecompiledFunction>(radiataMods::run)
-                                                                               : radiataResolveOverlay(rdram, address); }))
+                                                                               : radiataResolveOverlay(rdram, address); },
+                                        {0x381180u, 0x41B000u}, {radiataMods::kBase, radiataMods::kEnd}))
             RUNTIME_LOG("[radiata] overlay resolver rejected");
         // The frame reaches the television through a copy: showing its source keeps the internal resolution.
         if (!runtime.setGameScanoutPolicy(GSScanoutPolicy::PreferDisplayBlitSource))

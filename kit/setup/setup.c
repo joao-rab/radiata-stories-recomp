@@ -220,9 +220,9 @@ typedef struct { unsigned long long hash; } Stamp;
 static Stamp *stamps;
 static unsigned long long flags_hash;
 
-/* what the last run of the game complained about (log.txt) */
+/* what the last run of the game complained about (logs/log.txt) */
 static void summarize_run(void) {
-	wchar_t p[LONGP]; join(p, a_dest, L"log.txt");
+	wchar_t p[LONGP]; join(p, a_dest, L"logs\\log.txt");
 	char *t = read_all(p, NULL); if (!t) return;
 	const char *marks[] = { "missing-target", "Unimplemented PS2", "[Syscall TODO]", "[function-table]", "[IOP/RPC trace:unhandled]", "fatal", "exception", "Failed to " };
 	static char seen[30][220]; int shown = 0;
@@ -238,7 +238,7 @@ static void summarize_run(void) {
 	}
 	free(t);
 	if (!shown) return;
-	note(L"## From the last run of the game (log.txt)");
+	note(L"## From the last run of the game (logs\\log.txt)");
 	for (int i = 0; i < shown; i++) note(L"    %hs", seen[i]);
 	note(L"");
 }
@@ -540,7 +540,7 @@ static int install(const wchar_t *build, const wchar_t *kit) {
 	if (!exists(b)) CopyFileW(a, b, FALSE);
 	install_font(kit);
 	join(a, kit, L"licenses"); join(b, a_dest, L"licenses"); mkdirs(b); if (exists(a)) copy_matching(a, L"*", b);
-	/* started by a double click, the game reads the program and the disc from settings.toml and logs to log.txt */
+	/* started by a double click, the game reads the program and the disc from settings.toml and logs to logs/log.txt */
 	join(b, a_dest, L"settings.toml");
 	if (!set_boot(b, L"SLUS_212.62", a_rom)) { fail(L"could not write settings.toml"); return 0; }
 	return 1;
